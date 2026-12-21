@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<script>/* keep the e-mail-link parameters (activation / password reset) before anything cleans the URL */window.__PG_URL={h:location.hash,s:location.search};</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Withdraw - Plane Game (Demo)</title>
+<!-- styles: game, then account pages, then deposit page (this order matters: later rules override earlier ones) -->
+<link rel="stylesheet" href="css/game/01-fonts-and-base.css?v=40">
+<link rel="stylesheet" href="css/game/02-desktop-layout.css?v=40">
+<link rel="stylesheet" href="css/game/03-bet-panels.css?v=40">
+<link rel="stylesheet" href="css/game/04-modals-and-rules-popup.css?v=40">
+<link rel="stylesheet" href="css/game/05-mobile-layout.css?v=40">
+<link rel="stylesheet" href="css/game/06-autoplay-modal-mobile.css?v=40">
+<link rel="stylesheet" href="css/game/07-bet-buttons-and-messages.css?v=40">
+<link rel="stylesheet" href="css/game/08-topbar-language-arabic.css?v=40">
+<link rel="stylesheet" href="css/game/09-my-bets-and-loaders.css?v=40">
+<link rel="stylesheet" href="css/game/10-popups-and-balance-pill.css?v=40">
+<link rel="stylesheet" href="css/game/11-desktop-only.css?v=40">
+<link rel="stylesheet" href="css/game/12-desktop-autoplay-and-spacing.css?v=40">
+<link rel="stylesheet" href="css/auth/01-account-pages-base.css?v=40">
+<link rel="stylesheet" href="css/auth/02-login.css?v=40">
+<link rel="stylesheet" href="css/auth/03-register.css?v=40">
+<link rel="stylesheet" href="css/auth/04-human-check.css?v=40">
+<link rel="stylesheet" href="css/auth/05-success-sheet.css?v=40">
+<link rel="stylesheet" href="css/auth/06-account-sheet-and-gear.css?v=40">
+<link rel="stylesheet" href="css/auth/07-email-accounts.css?v=40">
+<link rel="stylesheet" href="css/auth/08-register-dock.css?v=40">
+<link rel="stylesheet" href="css/auth/09-human-check-and-loader.css?v=40">
+<link rel="stylesheet" href="css/auth/10-slider-chevrons-and-loading-skeleton.css?v=40">
+<link rel="stylesheet" href="css/deposit/deposit.css?v=54">
+<!-- separate pages: hides the start-up splash on login / register / forgot / deposit / withdraw / notifications -->
+<link rel="stylesheet" href="css/pages/standalone-pages.css?v=40">
+</head>
+<body data-page="withdraw">
+<!-- Startup loader (blank -> dots -> chip % -> connecting) -->
+<div id="boot" aria-hidden="true"><div class="b-dots" hidden><i></i><i></i><i></i><i></i><i></i></div><div class="b-chip" hidden><svg viewBox="0 0 160 160" id="chipSvg"></svg><span id="chipPct">0%</span></div><div class="b-conn" id="bootConn" hidden></div></div>
+
+<!-- Desktop breadcrumb (hidden on phone) -->
+<nav class="crumbs" aria-label="breadcrumb"><a href="#" onclick="event.preventDefault()">1XGAMES</a><i>/</i><a href="#" onclick="event.preventDefault()">LOTTERIES</a><i>/</i><span>CRASH</span></nav>
+
+<!-- Mobile top bar -->
+<header class="topbar">
+  <button class="langbtn" data-act="lang" aria-label="Language">EN</button>
+  <div class="balpill"><span class="balnum"><b class="balval">0</b> <span class="cur">&#1580;.&#1605;</span></span><button class="plus" data-act="topup" aria-label="+"></button></div>
+  <i class="acct" aria-hidden="true"></i>
+</header>
+
+<!-- Mobile tabs -->
+<nav class="tabs">
+  <button class="tab terms" data-act="terms" data-i="terms">T&amp;C</button>
+  <button class="tab hist" data-act="history"><i class="alarm"></i><span data-i="history_u">HISTORY</span></button>
+</nav>
+
+<div class="deskbal"><button class="langbtn d" data-act="lang" aria-label="Language">EN</button><div class="balpill small"><button class="plus" data-act="topup" aria-label="+">+</button><span class="balnum"><b class="balval">0</b> <span class="cur">EGP</span></span></div></div>
+
+<main class="app">
+
+  <!-- Live bets -->
+  <section class="card bets">
+    <div class="orange-head stats">
+      <div><span data-i="nbets">Number of bets</span><b><i class="user"></i><em id="sN">0</em></b></div>
+      <div><span data-i="tbets">Total bets</span><b><i class="coins"></i><em id="sB">0</em></b></div>
+      <div><span data-i="twin">Total winnings</span><b><i class="bag"></i><em id="sW">0</em></b></div>
+    </div>
+    <div class="trow thead"><div data-i="user">USERNAME</div><div data-i="odds">ODDS</div><div data-i="bet">BET</div><div data-i="win">WIN</div></div>
+    <div class="tbody" id="blist"></div>
+  </section>
+
+  <!-- Game canvas -->
+  <section class="card stage">
+    <div class="stagebar">
+      <button class="tcbtn" data-act="terms" data-i="terms">T&amp;C</button>
+    </div>
+    <div class="toasts" id="toasts"></div>
+    <canvas id="c"></canvas>
+    <div id="lag"></div>
+  </section>
+
+  <!-- Bet panels -->
+  <section class="betcol" id="betcol">
+    <div id="panels"></div>
+    <button class="addbet" id="addbet"><i>+</i> <span data-i="addbet">ADD BET</span></button>
+  </section>
+
+  <!-- My history (desktop) -->
+  <section class="card history" id="histcard">
+    <div class="orange-head hh"><i class="clock"></i> <span data-i="history_u">HISTORY</span></div>
+    <div class="trow hthead"><div data-i="date">DATE</div><div data-i="time">TIME</div><div data-i="round">ROUND ID</div><div data-i="bet">BET</div><div data-i="odds">ODDS</div><div data-i="win">WIN</div><div data-i="crash">CRASH</div></div>
+    <div class="hbody" id="hbody"></div>
+  </section>
+
+  <!-- Mobile-only stats (above table) -->
+</main>
+
+<!-- Desktop floating side bar + support button (hidden on phone) -->
+<aside class="sidebar" aria-label="shortcuts">
+  <button type="button" class="sb" aria-label="Info"><svg viewBox="0 0 17 17" width="17" height="17"><rect x="1.8" y="1.8" width="13.4" height="13.4" rx="3.6" fill="#dee1e6"/><rect x="1.8" y="1.8" width="13.4" height="13.4" rx="3.6" fill="#dee1e6" transform="rotate(45 8.5 8.5)"/><circle cx="8.5" cy="5.3" r="1.25" fill="#181b20"/><rect x="7.4" y="7.4" width="2.2" height="5.2" rx=".6" fill="#181b20"/></svg></button>
+  <button type="button" class="sb" aria-label="Gifts"><svg viewBox="0 0 18 17" width="18" height="17"><path d="M9 4.6C7 4.6 4.6 3.9 4.9 2.3 5.2.8 8 1.3 9 4.6 10 1.3 12.8.8 13.1 2.3 13.4 3.9 11 4.6 9 4.6Z" fill="#dee1e6"/><rect x="1" y="4.8" width="16" height="3.9" rx=".7" fill="#dee1e6"/><rect x="2" y="9.6" width="6.3" height="7" rx=".6" fill="#dee1e6"/><rect x="9.7" y="9.6" width="6.3" height="7" rx=".6" fill="#dee1e6"/></svg></button>
+  <button type="button" class="sb seven" aria-label="7">7</button>
+  <button type="button" class="sb" aria-label="Wheel"><svg viewBox="0 0 17 17" width="17" height="17"><circle cx="8.5" cy="7" r="5.6" fill="none" stroke="#dee1e6" stroke-width="1.5"/><circle cx="8.5" cy="7" r="1.5" fill="#dee1e6"/><path d="M8.5 1.4v11.2M2.9 7h11.2M4.5 3 12.5 11M12.5 3 4.5 11" stroke="#dee1e6" stroke-width="1" fill="none"/><path d="M6.2 12.3 4.2 16h8.6l-2-3.7Z" fill="#dee1e6"/><rect x="2.2" y="15.6" width="12.6" height="1.4" rx=".5" fill="#dee1e6"/></svg></button>
+  <button type="button" class="sb" aria-label="Bonus"><svg viewBox="0 0 17 17" width="17" height="17"><circle cx="8.5" cy="8.5" r="8.5" fill="#dee1e6"/><text x="8.5" y="12.6" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-weight="700" font-size="12" fill="#181b20">$</text></svg></button>
+</aside>
+<button type="button" class="support" aria-label="Support"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M2.6 9V7.6a5.4 5.4 0 0 1 10.8 0V9" fill="none" stroke="#fff" stroke-width="1.3"/><rect x=".4" y="7.4" width="3.3" height="5.2" rx="1.5" fill="#fff"/><rect x="12.3" y="7.4" width="3.3" height="5.2" rx="1.5" fill="#fff"/><path d="M13.9 12.5v.4c0 1.3-1 2.1-2.3 2.1H8.6" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="15" r="1" fill="#fff"/></svg></button>
+
+<!-- Modals -->
+<div class="modal" id="mTerms" hidden>
+  <div class="box rules">
+    <button class="x" data-act="close">×</button>
+    <h3 data-i="terms_t">Terms &amp; Conditions</h3>
+    <div id="termsBody"></div>
+  </div>
+</div>
+<div class="modal" id="mLogin" hidden>
+  <div class="ebox">
+    <button class="ex" data-act="close" aria-label="Close"></button>
+    <div class="eic"></div>
+    <div class="et" data-i="err_t">ERROR</div>
+    <div class="em" data-i="needlogin">You must log in to place a bet</div>
+    <button class="eb" data-act="gologin" data-i="login_btn">Log in</button>
+  </div>
+</div>
+<div class="modal" id="mErr" hidden>
+  <div class="ebox">
+    <button class="ex" data-act="close" aria-label="Close"></button>
+    <div class="eic"></div>
+    <div class="et" data-i="err_t">ERROR</div>
+    <div class="em" id="errMsg"></div>
+    <button class="eb" id="errBtn" data-act="errbtn"></button>
+  </div>
+</div>
+<div class="modal" id="mAuto" hidden>
+  <div class="box auto">
+    <button class="x" data-act="close" aria-label="Close"></button>
+    <h3><span class="t-m" data-i="ap_t">AUTOPLAY</span><span class="t-d" data-i="ap_td">Autoplay</span></h3>
+    <label class="lb" data-i="ap_base">Base bet</label>
+    <div class="fld"><input id="apBase" type="number" inputmode="decimal" step="1"><button class="clr" data-clr="apBase" aria-label="clear"></button></div>
+    <label class="lb" data-i="ap_max">Max. stake amount</label>
+    <div class="fld"><input id="apMax" type="number" inputmode="decimal" data-ph="ap_phamt" placeholder="Enter amount"><button class="clr" data-clr="apMax" aria-label="clear"></button></div>
+    <label class="lb" data-i="ap_cash">Auto cashout (&ge; 1.01)</label>
+    <div class="fld"><input id="apCash" type="number" inputmode="decimal" step="0.01" data-ph="ap_phodds" placeholder="Enter odds"><button class="clr" data-clr="apCash" aria-label="clear"></button></div>
+    <div class="cols">
+      <div class="col win"><h5 data-i="ap_win">IF YOU WIN</h5>
+        <label class="rad"><input type="radio" name="apw" value="base" checked><i></i><span data-i="ap_back">Back to base stake</span></label>
+        <label class="rad"><input type="radio" name="apw" value="double"><i></i><span data-i="ap_dbl">Double your stake</span></label></div>
+      <div class="col lose"><h5 data-i="ap_lose">IF YOU LOSE</h5>
+        <label class="rad"><input type="radio" name="apl" value="base" checked><i></i><span data-i="ap_back">Back to base stake</span></label>
+        <label class="rad"><input type="radio" name="apl" value="double"><i></i><span data-i="ap_dbl">Double your stake</span></label></div>
+    </div>
+    <button class="place" id="apPlace" data-i="ap_place">PLACE AUTOBET</button>
+  </div>
+</div>
+<div class="modal" id="mHist" hidden>
+  <div class="box wide">
+    <button class="x" data-act="close">×</button>
+    <div class="orange-head hh"><i class="clock"></i> <span data-i="history_u">HISTORY</span></div>
+    <div class="trow hthead m"><div data-i="date">DATE</div><div data-i="time">TIME</div><div data-i="bet">BET</div><div data-i="odds">ODDS</div><div data-i="win">WIN</div><div data-i="crash">CRASH</div></div>
+    <div class="hbody" id="hbodyM"></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<!-- game (files run in this order; they share one scope) -->
+<script src="js/game/01-helpers.js?v=40"></script>
+<script src="js/game/02-texts-and-language.js?v=40"></script>
+<script src="js/game/03-game-state.js?v=40"></script>
+<script src="js/game/04-bet-panels.js?v=40"></script>
+<script src="js/game/05-round-flow.js?v=40"></script>
+<script src="js/game/06-history-panel.js?v=40"></script>
+<script src="js/game/07-live-bets-and-bots.js?v=40"></script>
+<script src="js/game/08-online-sync.js?v=40"></script>
+<script src="js/game/09-online-account-and-actions.js?v=44"></script>
+<script src="js/game/10-loaders-and-connection.js?v=40"></script>
+<script src="js/game/11-canvas-setup.js?v=40"></script>
+<script src="js/game/12-curve-and-background.js?v=40"></script>
+<script src="js/game/13-plane-messages-timer.js?v=40"></script>
+<script src="js/game/14-game-loop.js?v=40"></script>
+<script src="js/game/15-autoplay-modal.js?v=40"></script>
+<script src="js/game/16-ui-wiring-and-start.js?v=40"></script>
+<!-- account pages: login / register / human check / forgot password -->
+<script src="js/auth/01-helpers.js?v=40"></script>
+<script src="js/auth/02-texts.js?v=40"></script>
+<script src="js/auth/03-icons.js?v=40"></script>
+<script src="js/auth/04-illustrations.js?v=40"></script>
+<script src="js/auth/05-pages-markup.js?v=40"></script>
+<script src="js/auth/06-core.js?v=40"></script>
+<script src="js/auth/07-navigation.js?v=40"></script>
+<script src="js/auth/08-register-page.js?v=40"></script>
+<script src="js/auth/09-login-page.js?v=40"></script>
+<script src="js/auth/10-human-check.js?v=40"></script>
+<script src="js/auth/11-auto-login-after-register.js?v=40"></script>
+<script src="js/auth/12-forgot-password.js?v=40"></script>
+<script src="js/auth/13-email-link-landing.js?v=40"></script>
+<!-- deposit page -->
+<script src="js/deposit/01-texts-and-helpers.js?v=54"></script>
+<script src="js/deposit/02-icons-and-providers.js?v=54"></script>
+<script src="js/deposit/03-dom-and-state.js?v=54"></script>
+<script src="js/deposit/04-deposit-page.js?v=54"></script>
+<script src="js/deposit/05-wiring.js?v=54"></script>
+<!-- withdraw page -->
+<script src="js/withdraw/01-withdraw-page.js?v=54"></script>
+<script src="js/withdraw/02-wiring.js?v=54"></script>
+<!-- page router: turns login / register / forgot / deposit / withdraw / notifications into real separate pages -->
+<script src="js/router/01-page-router.js?v=40"></script>
+</body>
+</html>
