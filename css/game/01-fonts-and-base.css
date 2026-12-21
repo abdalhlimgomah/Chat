@@ -1,0 +1,18 @@
+/* Fonts and base rules. (game styles, part 1 of 12; loaded by index.html in numeric order) */
+@font-face{font-family:Roboto;font-style:normal;font-weight:400;font-display:swap;src:url(../../assets/fonts/roboto-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Roboto;font-style:normal;font-weight:500;font-display:swap;src:url(../../assets/fonts/roboto-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Roboto;font-style:normal;font-weight:700;font-display:swap;src:url(../../assets/fonts/roboto-latin-700-normal.woff2) format('woff2')}
+:root{
+  --bg:#090e2b; --card:#181b3a; --card2:#12153a; --line:#232857; --mut:#6c7199;
+  --o1:hsl(22,88%,51%); --o2:hsl(352,76%,57%); --orange:#f26a1d;
+  --chip:#2b2f68; --green:#8fdc3a;--lose:#ff4d6a; --red:#ff4d6a; --txt:#fff;
+  --d:ltr;
+}
+html[dir=rtl]{--d:rtl}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Roboto,"Segoe UI",Tahoma,Arial,sans-serif;font-size:13px}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+.orange-head{background:linear-gradient(90deg,var(--o1),var(--o2))}
+.trow{display:grid;align-items:center;text-align:center}
+

@@ -1,0 +1,22 @@
+/* Human check (first rules). (auth styles, part 4 of 10; loaded by index.html in numeric order) */
+/* ---- human check ---- */
+#auth .vf{background:#fff}
+#auth .vf .hd{background:#fff}
+#auth .vf .hd b{padding-top:calc(var(--s)*63)}
+#auth .vt{text-align:center;color:#1c4670}
+#auth .vt h3{margin:calc(var(--s)*8) 0 0;font-size:calc(var(--s)*27);line-height:calc(var(--s)*34);font-weight:700}
+#auth .vt p{margin:calc(var(--s)*3) 0 0;font-size:calc(var(--s)*22.5);line-height:calc(var(--s)*28)}
+#auth .scene{position:relative;margin:calc(var(--s)*31) calc(var(--s)*68) 0;height:calc(var(--s)*271);border-radius:calc(var(--s)*10);overflow:hidden;background:#3ea1f4}
+#auth .scene svg.sc{width:100%;height:100%;display:block}
+#auth .scene .ok{position:absolute;inset:0;background:rgba(36,104,168,.94);display:none;align-items:center;justify-content:center}
+#auth .scene.done .ok{display:flex;animation:pgin .3s}
+#auth .trk{position:relative;margin:calc(var(--s)*23) calc(var(--s)*68) 0;height:calc(var(--s)*45);border-radius:calc(var(--s)*8);background:#dfe6ee;overflow:hidden;touch-action:none}
+#auth .trk .ch{position:absolute;top:0;bottom:0;width:50%}
+#auth .trk .ch.l{left:0}#auth .trk .ch.r{right:0}
+#auth .hdl{position:absolute;top:0;left:0;width:calc(var(--s)*72);height:100%;border-radius:calc(var(--s)*7);background:#2b69a8;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none}
+#auth .hdl svg{width:calc(var(--s)*34);height:calc(var(--s)*20)}
+#auth .trk.done{background:#e6f2d6}
+#auth .trk.done .hdl,#auth .trk.done .ch{display:none}
+#auth .trk .okc{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+#auth .trk.done .okc{display:flex}
+#auth .trk .okc svg{width:calc(var(--s)*24);height:calc(var(--s)*24)}

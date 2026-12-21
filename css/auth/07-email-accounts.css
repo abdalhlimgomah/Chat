@@ -1,0 +1,28 @@
+/* Forgot password / check your e-mail / new password. (auth styles, part 7 of 10; loaded by index.html in numeric order) */
+/* ===== e-mail accounts: forgot password / check your e-mail / new password ===== */
+#auth.ar .sm,#auth.ar .rg .fld.pr input{direction:rtl}
+#auth.ar .sm .tx,#auth.ar .sm .msg{text-align:center}
+#auth .sm{background:#e8edf3}
+#auth .sm .hd .bk{background:none;left:calc(var(--s)*14);top:calc(var(--s)*52)}
+#auth .sm .hd .bk svg{width:calc(var(--s)*34);height:calc(var(--s)*34)}
+#auth .sm .card{padding-bottom:calc(var(--s)*40)}
+#auth .sm .tx{margin:calc(var(--s)*10) 0 calc(var(--s)*30);font-size:calc(var(--s)*25);line-height:calc(var(--s)*36);color:#3d5873}
+#auth .sm .fld.pr{margin-bottom:calc(var(--s)*34)}
+#auth .sm .fld.pr:last-child{margin-bottom:0}
+#auth .sm .fld.pr input{font-size:calc(var(--s)*28)}
+#auth .mailc{text-align:center}
+#auth .mailc .mico{width:calc(var(--s)*96);height:calc(var(--s)*96);margin:calc(var(--s)*6) auto calc(var(--s)*4)}
+#auth .mailc .mico svg{width:100%;height:100%}
+#auth .mailc .tx{margin-bottom:calc(var(--s)*8)}
+#auth .mailc .addr{margin:0 0 calc(var(--s)*18);font-size:calc(var(--s)*29);font-weight:700;color:#0a2b4c;word-break:break-all;-webkit-user-select:text;user-select:text}
+#auth .msg{display:none;margin:calc(var(--s)*22) calc(var(--s)*30) 0;text-align:center;font-size:calc(var(--s)*24);line-height:calc(var(--s)*34);color:#d6334b}
+#auth .msg.on{display:block}
+#auth .msg.ok{color:#2f8f3a}
+#auth .sm .btn-blue{margin-top:calc(var(--s)*36)}
+#auth .sm .forgot{margin-top:calc(var(--s)*30)}
+#auth button:disabled{opacity:.6;cursor:default}
+#auth .fld.pr.shake{animation:shk .35s}
+#auth .toast{white-space:normal;max-width:calc(var(--s)*500);text-align:center;line-height:calc(var(--s)*32)}
+#auth .info>div#sMailRow b{font-size:calc(var(--s)*24);word-break:break-all}
+.pg-gtoast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top,0px));transform:translateX(-50%);background:#2f8f3a;color:#fff;font:500 15px/1.4 Roboto,Arial,sans-serif;padding:12px 22px;border-radius:999px;z-index:9500;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+

@@ -1,0 +1,13 @@
+/* Slider chevrons and loading skeleton. (auth styles, part 10 of 10; loaded by index.html in numeric order) */
+/* ===== v37: slider chevrons on both sides, loader skeleton ===== */
+#auth .trk{background:#dde4ec}
+#auth .trk::before,#auth .trk::after{content:"";position:absolute;top:0;bottom:0;width:50%;pointer-events:none;z-index:1;background-repeat:repeat-x;background-size:calc(var(--s)*34) 100%}
+#auth .trk::before{left:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 46' preserveAspectRatio='none'%3E%3Cpath d='M21 3L6 23l15 20' fill='none' stroke='%23f1f5fa' stroke-width='8'/%3E%3C/svg%3E");background-position:right center;-webkit-mask-image:linear-gradient(270deg,#000 25%,transparent 95%);mask-image:linear-gradient(270deg,#000 25%,transparent 95%)}
+#auth .trk::after{right:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 46' preserveAspectRatio='none'%3E%3Cpath d='M5 3l15 20L5 43' fill='none' stroke='%23f1f5fa' stroke-width='8'/%3E%3C/svg%3E");background-position:left center;-webkit-mask-image:linear-gradient(90deg,#000 25%,transparent 95%);mask-image:linear-gradient(90deg,#000 25%,transparent 95%)}
+#auth .trk.done::before,#auth .trk.done::after{display:none}
+#auth .hdl{z-index:3}
+#auth .hdl svg{width:calc(var(--s)*44);height:calc(var(--s)*22)}
+#auth .ld .skel{position:absolute;left:calc(var(--s)*30);right:calc(var(--s)*30);top:calc(var(--s)*117);height:calc(var(--s)*492);background:#fff;box-shadow:0 calc(var(--s)*5) calc(var(--s)*18) rgba(20,30,50,.13);overflow:hidden}
+#auth .ld .sk-top{position:absolute;left:0;right:0;top:0;height:calc(var(--s)*289);background:#e3e4e6;overflow:hidden}
+#auth .ld .sk-top i{position:absolute;top:0;bottom:0;left:0;width:calc(var(--s)*46);background:linear-gradient(90deg,rgba(239,240,242,0),#eff0f2 30%,#eff0f2 70%,rgba(239,240,242,0));animation:sksh 1.5s ease-in-out infinite}
+@keyframes sksh{from{transform:translateX(calc(var(--s)*140))}to{transform:translateX(calc(var(--s)*520))}}

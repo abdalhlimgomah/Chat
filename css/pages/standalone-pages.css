@@ -1,0 +1,3 @@
+/* Separate pages (login.html, register.html, forgot.html, deposit.html): no start-up splash, the page opens straight away.
+   index.html (the game) has no data-page, so it is not affected. */
+body[data-page]:not([data-page="game"]) #boot{display:none!important}

@@ -1,0 +1,6 @@
+/* Register button pinned at the bottom. (auth styles, part 8 of 10; loaded by index.html in numeric order) */
+/* register page: the Register button stays pinned at the bottom while the form scrolls */
+#auth .dock{display:none}
+#auth.reg .dock{display:block}
+#auth .rg{padding-bottom:calc(var(--s)*140)}
+

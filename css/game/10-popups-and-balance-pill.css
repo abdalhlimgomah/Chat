@@ -1,0 +1,28 @@
+/* Login-required popup, error dialog, phone balance pill. (game styles, part 10 of 12; loaded by index.html in numeric order) */
+/* login required popup */
+.box.need{max-width:340px;text-align:center;padding:30px 22px 22px;border:1px solid var(--line)}
+.box.need .nic{width:60px;height:60px;border-radius:50%;margin:0 auto 12px;background:rgba(242,106,29,.15);color:var(--orange);display:flex;align-items:center;justify-content:center}
+.box.need p{color:#fff;font-size:16px;font-weight:700;margin:0 0 18px;line-height:1.5}
+.gologin{width:100%;height:42px;border:0;border-radius:10px;background:linear-gradient(90deg,var(--o1),var(--o2));color:#fff;font-weight:700;font-size:14px;text-transform:uppercase}
+
+/* error dialog: design measured on a 576 px wide phone screenshot; --e scales it */
+.modal#mErr,.modal#mLogin{--e:calc(min(100vw,470px)/576);background:rgba(0,0,0,.66);align-items:flex-start;justify-content:center;padding:min(37.2vh,calc(100vh - var(--e)*470)) 0 0}
+.ebox{position:relative;box-sizing:border-box;width:calc(var(--e)*498);height:calc(var(--e)*447);background:#1f2227;border-radius:calc(var(--e)*7);direction:ltr;text-align:center;color:#fff;font-family:Roboto,"Segoe UI",Tahoma,Arial,sans-serif}
+.ebox .ex{position:absolute;top:calc(var(--e)*30);right:calc(var(--e)*28);width:calc(var(--e)*30);height:calc(var(--e)*30);border:0;padding:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.600 1.600l6.800 6.800M8.400 1.600l-6.800 6.800' stroke='%23fff' stroke-width='2.200' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.ebox .eic{position:absolute;left:50%;top:calc(var(--e)*70);width:calc(var(--e)*125);height:calc(var(--e)*125);margin-left:calc(var(--e)*-62.5);border-radius:50%;background:radial-gradient(circle at 26% 20%,rgba(255,255,255,.2),rgba(255,255,255,0) 46%),linear-gradient(145deg,#ff6a6f,#fb5559 45%,#f44d52)}
+.ebox .eic::before,.ebox .eic::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--e)*62);height:calc(var(--e)*6);margin:calc(var(--e)*-3) 0 0 calc(var(--e)*-31);background:#fff;border-radius:calc(var(--e)*3);transform:rotate(45deg)}
+.ebox .eic::after{transform:rotate(-45deg)}
+.ebox .et{position:absolute;left:0;right:0;top:calc(var(--e)*226);font-size:calc(var(--e)*26);line-height:calc(var(--e)*34);font-weight:700;text-transform:uppercase;letter-spacing:.2px}
+.ebox .em{position:absolute;left:calc(var(--e)*20);right:calc(var(--e)*20);top:calc(var(--e)*270);font-size:calc(var(--e)*22);line-height:calc(var(--e)*30);font-weight:400;color:#cdd0d5}
+.ebox .eb{position:absolute;left:calc(var(--e)*42);top:calc(var(--e)*338);width:calc(var(--e)*414);height:calc(var(--e)*75);border:0;border-radius:calc(var(--e)*5);background:#7eac2f;color:#fff;font-size:calc(var(--e)*25);font-weight:500;text-transform:uppercase;font-family:inherit}
+html.ar .ebox .em,html.ar .ebox .eb{font-weight:500}
+
+/* ===== phone balance pill: same as the original (capsule, round green + on the left, "ج.م 0" / "EGP 0") ===== */
+@media (max-width:900px){
+  .topbar .balpill{flex-direction:row-reverse;height:calc(var(--u)*52);padding:calc(var(--u)*4) calc(var(--u)*24) calc(var(--u)*4) calc(var(--u)*4);border-radius:999px;background:#0d1a2b;gap:calc(var(--u)*14);font-size:calc(var(--u)*26)}
+  .topbar .balnum{min-width:0;gap:calc(var(--u)*8);align-items:center;color:#fff;font-weight:700;line-height:1}
+  html.ar .topbar .balnum{direction:rtl}
+  .topbar .balnum .cur{font-size:calc(var(--u)*23);font-weight:400;color:#e3e9f0}
+  .topbar .balpill .plus{width:calc(var(--u)*44);height:calc(var(--u)*44);border-radius:50%;background-color:#1fc65a;background-size:calc(var(--u)*30);flex:none}
+}
+

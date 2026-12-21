@@ -1,0 +1,14 @@
+/* Account sheet and gear buttons. (auth styles, part 6 of 10; loaded by index.html in numeric order) */
+/* ---- account sheet (after login) ---- */
+#auth .acc{background:rgba(0,0,0,.35);position:absolute;inset:0;display:none;align-items:flex-end}
+/* ---- gear buttons ---- */
+.gear{border:0;background:transparent;cursor:pointer;padding:0}
+.gear svg{display:block;width:100%;height:100%}
+.deskbal .gear{width:26px;height:26px;margin-left:10px;vertical-align:middle}
+@media (max-width:900px){
+  .topbar .acct{background:none!important;border:0;padding:0;cursor:pointer}
+  .topbar .acct svg{display:block;width:100%;height:100%}
+  .deskbal .gear{display:none}
+}
+@media (min-width:901px){.topbar .acct{display:none}}
+

@@ -1,0 +1,25 @@
+/* Modals and rules popup. (game styles, part 4 of 12; loaded by index.html in numeric order) */
+/* modals */
+.modal{position:fixed;inset:0;background:rgba(3,5,22,.8);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal[hidden]{display:none}
+.box{position:relative;background:var(--card);border-radius:14px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:18px;direction:var(--d)}
+.box.wide{padding:0;max-width:720px}
+.box.wide .hh{padding:12px 16px;font-weight:700;display:flex;gap:8px;align-items:center}
+.box h3{margin:0 0 10px;color:var(--orange)}
+.box p,.box li{color:#c9cdf0;line-height:1.7;font-size:13px}
+.box .x{position:absolute;top:8px;inset-inline-end:10px;border:0;background:#2b2f68;color:#fff;border-radius:6px;width:26px;height:26px;font-size:18px;line-height:1;z-index:2}
+.box.wide #hbodyM{min-height:220px;max-height:55vh}
+
+/* rules popup */
+.box.rules{max-width:482px;max-height:min(383px,88vh);padding:0;border-radius:16px;background:#1c1f4b;overflow:hidden;display:flex;flex-direction:column}
+.box.rules::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:url(../../assets/mountains_a.png) bottom/cover no-repeat;opacity:.35;pointer-events:none}
+.box.rules h3{color:#fff;text-align:center;text-transform:uppercase;font-size:24px;font-weight:700;margin:0;padding:24px 20px 14px;direction:ltr;position:relative;z-index:1}
+.box.rules #termsBody{position:relative;z-index:1;overflow:auto;padding:4px 36px 24px;flex:1}
+.box.rules ol{margin:0;padding-inline-start:18px}
+.box.rules li{color:#fff;font-size:11px;line-height:1.5;margin-bottom:9px}
+.box.rules li p{margin:6px 0 0;color:#fff;font-size:11px;line-height:1.5}
+.box.rules h4{color:#fff;text-align:center;text-transform:uppercase;font-size:13px;font-weight:700;margin:22px 0 12px}
+.box.rules .claim{text-align:center;color:#c9cdf0;font-size:11px;margin:16px 0 0}
+.box.rules .x{background:none;top:10px;inset-inline-end:12px;width:auto;height:auto;font-size:26px;color:#fff;font-weight:300}
+.box.rules #termsBody::-webkit-scrollbar{width:4px}.box.rules #termsBody::-webkit-scrollbar-thumb{background:#4a4f93;border-radius:2px}
+
