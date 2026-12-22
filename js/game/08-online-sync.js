@@ -22,9 +22,9 @@ const errText=e=>String((e&&(e.message||e.details))||e||'');
    (T = the server clock stamped on every answer). The plane is drawn on a display clock that runs a little behind the server
    clock (LAG) and is never allowed past the last confirmed T, so it can never overshoot the crash: when the crash arrives the
    plane is still below it, keeps flying to exactly crashed_at and stops on exactly crash_point. */
-const POLL_FLY=300,POLL_IDLE=2000;
+const POLL_FLY=300,POLL_IDLE=2000,SAFE_MS=150;   /* SAFE_MS: margin below the last confirmed instant */
 ON.rtt=120;ON.safe=0;ON.safeRound=0;ON.lastPull=0;ON.offOk=false;
-const lagMs=()=>Math.min(1500,Math.max(450,POLL_FLY+ON.rtt+100));
+const lagMs=()=>Math.min(1650,Math.max(600,POLL_FLY+ON.rtt+SAFE_MS+100));
 async function onPull(){
   try{
     const t0=Date.now(),{data,error}=await NET.rpc('pg_state');
@@ -79,7 +79,7 @@ function netStep(){
   const pn=performance.now(),dt=Math.min(.1,Math.max(0,(pn-S.last)/1000));S.last=pn;
   const st=Date.parse(r.started_at),crashed=r.status==='crashed';
   let dn=Date.now()+ON.off-lagMs();                       /* display clock (server time, a little behind) */
-  if(!crashed&&dn>st)dn=Math.min(dn,Math.max(ON.safe,st)); /* never past the last time the server confirmed the plane alive */
+  if(!crashed&&dn>st)dn=Math.min(dn,Math.max(ON.safe-SAFE_MS,st)); /* never past the last time the server confirmed the plane alive */
   const ce=crashed?Date.parse(r.crashed_at):Infinity;
   if(crashed&&dn>=ce){                                     /* the display reached the crash instant: stop on exactly the crash point */
     if(S.phase!=='crash'){S.phase='crash';S.crashAt=S.mult=+r.crash_point;S.t=timeAt(S.crashAt)}

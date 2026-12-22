@@ -50,7 +50,7 @@ function showDone(pid){
 async function showPending(r){
   if(!ACC[r.provider])await loadAccounts();
   const p=PV[r.provider],mail=(window.PG_CONFIG&&window.PG_CONFIG.supportEmail)||'',cpy=v=>`<button type="button" class="dp-cp" data-x="copytxt" data-t="${String(v).replace(/"/g,'')}" aria-label="copy">${SV('copy',30,1.8)}</button>`;
-  const lbl=((PLBL[LD()]||{})[r.provider]||tD('phone'))+':',num=ACC[r.provider]||'-';
+  const lbl=((PLBL[LD()]||{})[r.provider]||tD('phone'))+':',num=r.to_number||'-';
   msgBox(`<div class="dp-mbox dp-pend"><div class="dp-mh"><span>${tD('msg')}</span><button class="x" data-x="msgx" aria-label="close">${SV('close',22,2.2)}</button></div>
    <div class="dp-mb"><p>${tD('unpaid')}</p><p class="am">${tD('topay')} <b>EGP ${Number(r.amount).toFixed(2)}</b></p><p>${tD('todo')}</p>
    <p><b>${tD('bank')}</b> ${p?p[0]:r.provider}</p><p class="cp"><b>${lbl}</b> <span class="ltr">${num}</span>${cpy(num)}</p>
@@ -59,7 +59,7 @@ async function showPending(r){
 }
 async function loadAccounts(){
   const N=NETD();if(!N)return;
-  try{const {data}=await N.from('pg_deposit_accounts').select('provider,number');(data||[]).forEach(r=>ACC[r.provider]=r.number)}catch(e){}
+  try{const {data,error}=await N.rpc('pg_current_deposit_numbers');if(error)throw error;ACC={};(data||[]).forEach(r=>ACC[r.provider]=r.number)}catch(e){}
   paintTo();
 }
 function paintTo(){const t=$d('.dp-tonum',el);if(t)t.textContent=ACC[curP]||'-'}
@@ -72,8 +72,8 @@ function openSheet(pid){
   /* optional tutorial video: window.PG_CONFIG.depositVideos = { vf:'https://www.youtube.com/embed/XXXX', ... } */
   const v=window.PG_CONFIG&&window.PG_CONFIG.depositVideos&&window.PG_CONFIG.depositVideos[pid],vb=$d('.dp-vid',el);
   if(v&&/^https:\/\/www\.youtube(-nocookie)?\.com\/embed\//.test(v)){vb.innerHTML=`<iframe src="${v}${v.includes('?')?'&':'?'}rel=0&playsinline=1&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;vb.hidden=false}else{vb.innerHTML='';vb.hidden=true}
-  $d('.dp-err',el).textContent='';paintTo();$d('.dp-sheet',el).hidden=false;$d('.dp-sheet',el).scrollTop=0;
-  if(!Object.keys(ACC).length)loadAccounts();
+  $d('.dp-err',el).textContent='';$d('.dp-tonum',el).textContent='…';$d('.dp-sheet',el).hidden=false;$d('.dp-sheet',el).scrollTop=0;
+  ACC={};loadAccounts(); /* fresh number on every open, fixed while the sheet stays open */
 }
 /* shrink the photo before upload (max 1400 px, JPEG) */
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
@@ -90,6 +90,7 @@ async function submitDeposit(){
   if(!(v>=15&&v<=20000)){err.textContent=tD('bad');return}
   if(!/^01\d{9}$/.test(from)){err.textContent=tD('frombad');return}
   if(!curFile){err.textContent=tD('noproof');return}
+  const to=ACC[curP];if(!to){err.textContent=tD('noprov');return}
   err.textContent='';sending=true;btn.disabled=true;btn.innerHTML=DOTS;const t0=Date.now();
   let path='';
   try{
@@ -97,10 +98,10 @@ async function submitDeposit(){
     const isPdf=curFile.type==='application/pdf'||/\.pdf$/i.test(curFile.name);
     const blob=isPdf?curFile:await shrink(curFile);path=uid+'/'+Date.now()+(isPdf?'.pdf':'.jpg');
     const up=await N.storage.from('deposit-proofs').upload(path,blob,{contentType:isPdf?'application/pdf':'image/jpeg'});if(up.error)throw up.error;
-    const r=await N.rpc('pg_submit_deposit',{p_provider:curP,p_amount:v,p_from_number:from,p_proof_path:path});
+    const r=await N.rpc('pg_submit_deposit',{p_provider:curP,p_amount:v,p_from_number:from,p_proof_path:path,p_to_number:to});
     if(r.error){await N.storage.from('deposit-proofs').remove([path]).catch(()=>{});throw r.error}
     await new Promise(ok=>setTimeout(ok,Math.max(0,700-(Date.now()-t0))));
-    MINE.unshift({amount:v,provider:curP,status:'pending'});
+    MINE.unshift({amount:v,provider:curP,to_number:to,status:'pending'});
     const doneP=curP;$d('.dp-sheet',el).hidden=true;showDone(doneP);loadMine();
   }catch(e){const m=String((e&&e.message)||e);err.textContent=/TOO_MANY_PENDING/.test(m)?tD('pend3'):tD('fail')+(m?': '+m:'')}
   finally{sending=false;btn.disabled=false;btn.textContent=tD('ok')}
@@ -109,7 +110,7 @@ async function submitDeposit(){
 async function loadMine(){
   const N=NETD();if(!N)return;
   try{
-    const {data,error}=await N.from('pg_deposits').select('id,amount,provider,status,created_at').order('created_at',{ascending:false}).limit(10);
+    const {data,error}=await N.from('pg_deposits').select('id,amount,provider,to_number,status,created_at').order('created_at',{ascending:false}).limit(10);
     if(error)throw error;MINE=data||[];
   }catch(e){}
 }
