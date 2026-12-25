@@ -76,6 +76,7 @@ async function onPlace(P){
   if(error){
     const m=errText(error);
     if(/ROUND_STARTED/.test(m))P.state='queued';
+    else if(/ROOM_CHANGED/.test(m)){P.state='queued';pullSafe()}   /* balance moved to another room: bet goes in its next round */
     else{P.state='idle';if(/INSUFFICIENT/.test(m)){showErr(t('err_funds'),'funds');P.auto=false}else if(/NOT_AUTH/.test(m))needLogin();else showErr(m)}
     P.refresh();return false;
   }
@@ -102,9 +103,12 @@ ON.click=function(P){
 };
 async function onInit(){
   try{const {data}=await NET.auth.getSession();await onSession(data.session)}catch(e){}
-  NET.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')onSession(null)});
+  NET.auth.onAuthStateChange((ev,ses)=>{
+    if(ev==='SIGNED_OUT')onSession(null);
+    else if(ses&&ses.user&&ON.uid&&ses.user.id!==ON.uid)location.reload();   /* another account signed in from another tab of this browser */
+  });
   await onPull();
-  NET.channel('pg-rounds').on('postgres_changes',{event:'*',schema:'public',table:'pg_rounds'},pl=>{if(pl.new&&pl.new.id)onRound(pl.new);onPull()}).subscribe();
+  NET.channel('pg-rounds').on('postgres_changes',{event:'*',schema:'public',table:'pg_rounds'},pl=>{if(pl.new&&ON.room&&pl.new.room_id===ON.room.id)pullSafe()}).subscribe();   /* only my room: other rooms have their own rounds */
   setInterval(pollTick,100);setInterval(pollReal,1500);
 }
 window.PGNET={on:ON.on,client:NET,

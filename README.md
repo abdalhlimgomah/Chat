@@ -24,6 +24,8 @@ Open `index.html` (leave `config.js` empty). Everything is simulated locally.
    Then run `supabase/005_exact_crash_cap31_and_ids.sql` (exact crash timing, hard ceiling x31, full player ids in the dashboard).
    If something is wrong, run the blocks of `supabase/003_check.sql` and read the results.
    Then run `supabase/006_email_auth.sql` (login by e-mail / ID / username).
+   Rooms: after 012_rooms.sql run `supabase/013_rooms_fix.sql` (all rooms run non-stop via pg_cron; players move only between rounds).
+   Then run `supabase/014_move_after_crash.sql` (the room is picked right after the crash).
 3. Authentication -> Providers -> Email: enable, and turn **ON** "Confirm email" (accounts now use a REAL e-mail and must activate it).
 4. Authentication -> Providers/Settings: allow sign-ups. Then Authentication -> URL Configuration:
    set **Site URL** to the address where the game is hosted and add the same address to **Redirect URLs**

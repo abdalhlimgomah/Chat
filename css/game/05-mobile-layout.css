@@ -57,3 +57,9 @@
   .thead>div,.tbody .trow>div{order:0!important}
 }
 
+
+/* room badge: smaller and see-through on phones only (overrides the inline style set in js/game/08-online-sync.js) */
+@media (max-width:900px){
+  #roombadge{left:6px!important;top:6px!important;padding:1px 6px!important;font:600 9px/1.4 Roboto,Arial,sans-serif!important;
+    background:rgba(24,27,58,.25)!important;border-color:rgba(255,255,255,.18)!important;color:rgba(255,255,255,.85)!important;text-shadow:0 1px 2px #000}
+}

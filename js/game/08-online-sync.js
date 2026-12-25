@@ -22,9 +22,9 @@ const errText=e=>String((e&&(e.message||e.details))||e||'');
    (T = the server clock stamped on every answer). The plane is drawn on a display clock that runs a little behind the server
    clock (LAG) and is never allowed past the last confirmed T, so it can never overshoot the crash: when the crash arrives the
    plane is still below it, keeps flying to exactly crashed_at and stops on exactly crash_point. */
-const POLL_FLY=300,POLL_IDLE=2000,SAFE_MS=150;   /* SAFE_MS: margin below the last confirmed instant */
+const POLL_FLY=300,POLL_IDLE=2000;
 ON.rtt=120;ON.safe=0;ON.safeRound=0;ON.lastPull=0;ON.offOk=false;
-const lagMs=()=>Math.min(1650,Math.max(600,POLL_FLY+ON.rtt+SAFE_MS+100));
+const lagMs=()=>Math.min(1500,Math.max(450,POLL_FLY+ON.rtt+100));
 async function onPull(){
   try{
     const t0=Date.now(),{data,error}=await NET.rpc('pg_state');
@@ -36,6 +36,7 @@ async function onPull(){
     if(!ON.offOk||rtt<=ON.rtt*1.3){ON.off=ON.offOk?ON.off*.8+off*.2:off;ON.offOk=true}
     ON.cfg=data.config;GA=+data.config.growth_a;GB=+data.config.growth_b;
     S.WAIT=+data.config.wait_seconds+ +data.config.preflight_seconds;
+    roomUi(data.room);
     if(data.round){
       ON.err='';
       if(data.round.status!=='crashed'){if(ON.safeRound!==data.round.id){ON.safeRound=data.round.id;ON.safe=0}ON.safe=Math.max(ON.safe,sv)}
@@ -50,6 +51,21 @@ function pollTick(){
   const r=ON.round,real=Date.now()+ON.off;
   const hot=r&&r.status!=='crashed'&&real>=Date.parse(r.started_at)-2500;   /* takeoff is close or the plane is flying */
   if(Date.now()-ON.lastPull>=(hot?POLL_FLY:POLL_IDLE))pullSafe();
+}
+/* balance rooms: badge with the room name + a notice when the server moves the player to another room */
+function roomUi(room){
+  if(!room)return;
+  let b=$('#roombadge');
+  if(!b){b=document.createElement('div');b.id='roombadge';
+    b.style.cssText='position:fixed;left:10px;top:10px;z-index:59;pointer-events:none;background:#181B3A;border:1px solid #2b3070;color:#fff;padding:4px 10px;border-radius:99px;font:600 12px/1.4 Roboto,Arial,sans-serif';
+    document.body.appendChild(b)}
+  b.textContent=room.label;
+  if(ON.room&&ON.room.id!==room.id){
+    ON.round=null;                                   /* round ids of another room may be lower: accept the new room's round */
+    const m=document.createElement('div');m.textContent='تم نقلك إلى '+room.label;
+    m.style.cssText='position:fixed;left:50%;top:110px;transform:translateX(-50%);z-index:61;background:#0c1030;border:1px solid #2fc2b2;color:#fff;padding:10px 16px;border-radius:10px;font:600 14px/1.5 Roboto,Arial,sans-serif';
+    document.body.appendChild(m);setTimeout(()=>m.remove(),4000)}
+  ON.room=room;
 }
 /* visible message instead of a silently frozen plane */
 function srvBanner(){
@@ -79,7 +95,7 @@ function netStep(){
   const pn=performance.now(),dt=Math.min(.1,Math.max(0,(pn-S.last)/1000));S.last=pn;
   const st=Date.parse(r.started_at),crashed=r.status==='crashed';
   let dn=Date.now()+ON.off-lagMs();                       /* display clock (server time, a little behind) */
-  if(!crashed&&dn>st)dn=Math.min(dn,Math.max(ON.safe-SAFE_MS,st)); /* never past the last time the server confirmed the plane alive */
+  if(!crashed&&dn>st)dn=Math.min(dn,Math.max(ON.safe,st)); /* never past the last time the server confirmed the plane alive */
   const ce=crashed?Date.parse(r.crashed_at):Infinity;
   if(crashed&&dn>=ce){                                     /* the display reached the crash instant: stop on exactly the crash point */
     if(S.phase!=='crash'){S.phase='crash';S.crashAt=S.mult=+r.crash_point;S.t=timeAt(S.crashAt)}
@@ -104,6 +120,15 @@ async function onCrashed(r){
   S.bots.forEach(b=>{if(b.status==='play'){if(b.target<+r.crash_point){b.status='win';b.win=r2(b.bet*b.target)}else b.status='lose'}});
   S.crashAt=S.mult=+r.crash_point;
   await syncMine(r.id);renderBets(true);
+  setTimeout(moveRoom,1200);                  /* after the explosion is seen: pick the room for the current balance */
+}
+async function moveRoom(){
+  if(!ON.uid)return;
+  while(pulling)await new Promise(r=>setTimeout(r,50));
+  pulling=true;                               /* no poll in parallel: an older answer must not bring the old room back */
+  try{const {error}=await NET.rpc('pg_move_room');if(error)throw error;await onPull()}
+  catch(e){console.warn('[plane] pg_move_room failed:',errText(e))}
+  finally{pulling=false}
 }
 async function syncMine(rid){
   try{
@@ -141,6 +166,6 @@ async function onSession(session){
   ON.uid=session&&session.user?session.user.id:null;
   if(ON.uid){await refreshProfile();try{localStorage.setItem('pg_session',JSON.stringify(ON.name||'user'))}catch(e){}}
   else{ON.name='';try{localStorage.setItem('pg_session','null')}catch(e){}setBal(0)}
-  await refreshHistory();panels.forEach(p=>{if(!ON.uid){p.state='idle';p.betId=null;p.bet=0}p.refresh()});
+  await refreshHistory();await moveRoom();panels.forEach(p=>{if(!ON.uid){p.state='idle';p.betId=null;p.bet=0}p.refresh()});
   if(window.__refreshBal)window.__refreshBal();
 }
