@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>أكمل الملف الشخصي - Plane Game (Demo)</title>
+<link rel="stylesheet" href="css/game/01-fonts-and-base.css?v=40">
+<link rel="stylesheet" href="css/deposit/deposit.css?v=74">
+<link rel="stylesheet" href="css/security/security.css?v=75">
+<link rel="stylesheet" href="css/security/profile.css?v=1">
+</head>
+<body data-page="security-profile">
+<div class="dp pf-page" id="pfRoot">
+ <div class="dp-wrap">
+  <div class="dp-top">
+   <button type="button" class="dp-hb dp-bk pf-back" data-x="back" aria-label="رجوع"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+   <h2>أكمل الملف الشخصي</h2>
+   <span class="dp-hb" style="visibility:hidden"></span>
+  </div>
+
+  <div class="pf-body">
+   <div class="pf-label">التفاصيل الرئيسية</div>
+   <div class="pf-card">
+    <label class="pf-row">
+     <input class="pf-input" type="text" id="pfFamily" placeholder="اسم العائلة" autocomplete="off">
+    </label>
+    <label class="pf-row">
+     <input class="pf-input" type="text" id="pfFirst" placeholder="الاسم" autocomplete="off">
+    </label>
+    <label class="pf-row">
+     <input class="pf-input" type="text" id="pfOther" placeholder="اسم العائلة (إن وجد)" autocomplete="off">
+    </label>
+    <button type="button" class="pf-row pf-select" id="rowBirthCal" data-sheet="birth_calendar">
+     <span class="pf-val" id="valBirthCal">تاريخ الميلاد</span>
+     <span class="pf-chev" id="chevBirthCal"></span>
+    </button>
+    <label class="pf-row">
+     <input class="pf-input pf-date" type="text" id="pfBirthDate" placeholder="تاريخ الميلاد" inputmode="numeric" maxlength="10" autocomplete="off">
+    </label>
+   </div>
+
+   <div class="pf-label">عنوان الإقامة</div>
+   <div class="pf-card">
+    <button type="button" class="pf-row pf-select" id="rowRegion" data-sheet="region">
+     <span class="pf-val" id="valRegion">المنطقة</span>
+     <span class="pf-chev" id="chevRegion"></span>
+    </button>
+    <button type="button" class="pf-row pf-select" id="rowCity" data-sheet="city" disabled>
+     <span class="pf-val" id="valCity">المدينة</span>
+     <span class="pf-chev" id="chevCity"></span>
+    </button>
+    <label class="pf-row">
+     <input class="pf-input" type="text" id="pfAddress" placeholder="عنوان الإقامة" autocomplete="off">
+    </label>
+   </div>
+
+   <div class="pf-label">الوثيقة</div>
+   <div class="pf-card">
+    <button type="button" class="pf-row pf-select" id="rowDocType" data-sheet="doc_type">
+     <span class="pf-val" id="valDocType">نوع الوثيقة</span>
+     <span class="pf-chev" id="chevDocType"></span>
+    </button>
+    <label class="pf-row">
+     <input class="pf-input" type="text" id="pfDocSerial" placeholder="الرقم التسلسلي للوثيقة" autocomplete="off">
+    </label>
+    <label class="pf-row">
+     <input class="pf-input" type="text" id="pfDocNumber" placeholder="الرقم" inputmode="numeric" autocomplete="off">
+    </label>
+    <button type="button" class="pf-row pf-select" id="rowIssueDate" data-sheet="issue_date">
+     <span class="pf-val" id="valIssueDate">تاريخ الإصدار</span>
+     <span class="pf-chev" id="chevIssueDate"></span>
+    </button>
+    <label class="pf-row">
+     <input class="pf-input" type="text" id="pfIssueAuthority" placeholder="صادرة عن" autocomplete="off">
+    </label>
+    <label class="pf-row">
+     <input class="pf-input" type="text" id="pfTaxId" placeholder="رقم التعريف الضريبي" inputmode="numeric" autocomplete="off">
+    </label>
+   </div>
+  </div>
+
+  <div class="pf-bottom">
+   <button type="button" class="pf-save" id="pfSave">حفظ</button>
+  </div>
+ </div>
+
+ <div class="pf-overlay" id="pfOverlay" hidden>
+  <div class="pf-sheet" role="dialog" aria-modal="true" aria-labelledby="pfSheetTitle">
+   <div class="pf-handle"></div>
+   <h3 class="pf-sheet-title" id="pfSheetTitle"></h3>
+   <div class="pf-sheet-body" id="pfSheetBody"></div>
+  </div>
+ </div>
+</div>
+
+<script src="js/icons-ref.js?v=1"></script>
+<script src="js/security/01-icons-and-texts.js?v=66"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="js/security/02-state.js?v=1"></script>
+<script src="js/security/08-cloud.js?v=73"></script>
+<script src="js/security/09-profile-page.js?v=72"></script>
+</body>
+</html>

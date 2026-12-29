@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>أمان الحساب - Plane Game (Demo)</title>
+<link rel="stylesheet" href="css/game/01-fonts-and-base.css?v=40">
+<link rel="stylesheet" href="css/deposit/deposit.css?v=74">
+<link rel="stylesheet" href="css/security/security.css?v=75">
+</head>
+<body data-page="security">
+<div class="dp" id="secRoot">
+ <div class="dp-wrap">
+  <div class="dp-top">
+   <button class="dp-hb dp-bk" data-x="back" aria-label="back"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5"/></svg></button>
+   <h2>أمان الحساب</h2>
+   <span class="dp-hb" style="visibility:hidden"></span>
+  </div>
+
+  <div class="sec-card" style="margin-top:calc(14*var(--u))">
+   <button type="button" class="sec-row" data-go="security.html">
+    <span class="sec-ico" id="icoSec"></span>
+    <span class="sec-body">
+     <div class="sec-title">إعدادات الأمان</div>
+     <div class="sec-sub" id="subSec"></div>
+    </span>
+   </button>
+   <button type="button" class="sec-row" data-go="login-history.html">
+    <span class="sec-ico" id="icoHist"></span>
+    <span class="sec-body"><div class="sec-title">سجل تسجيل الدخول</div></span>
+   </button>
+  </div>
+ </div>
+</div>
+
+<script src="js/icons-ref.js?v=1"></script>
+<script src="js/security/01-icons-and-texts.js?v=66"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="js/security/02-state.js?v=1"></script>
+<script src="js/security/08-cloud.js?v=73"></script>
+<script src="js/security/10-account-security-page.js?v=73"></script>
+</body>
+</html>

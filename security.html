@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>إعدادات الأمان - Plane Game (Demo)</title>
+<link rel="stylesheet" href="css/game/01-fonts-and-base.css?v=40">
+<link rel="stylesheet" href="css/deposit/deposit.css?v=74">
+<link rel="stylesheet" href="css/security/security.css?v=75">
+</head>
+<body data-page="security">
+<div class="dp" id="secRoot">
+ <div class="dp-wrap">
+  <div class="dp-top">
+   <button class="dp-hb dp-bk" data-x="back" aria-label="back"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5"/></svg></button>
+   <h2>إعدادات الأمان</h2>
+   <span class="dp-hb" style="visibility:hidden"></span>
+  </div>
+
+  <div class="sec-top">
+   <span class="sec-ico" style="color:var(--sec-red)" id="ttIco"></span>
+   <div style="flex:1">
+    <div class="t" id="ttT">الملف الشخصي غير محمي</div>
+    <div class="s" id="ttS">عناصر الأمان الرئيسية ناقصة</div>
+   </div>
+  </div>
+
+  <div class="sec-label">قائمة التحقق من الأمان</div>
+
+  <div class="sec-card">
+   <div class="sec-boost">
+    <div class="lbl">عزز أمانك</div>
+    <div class="sec-bar"><i id="secFill"></i><span class="sec-pill" id="secPill">6/1</span></div>
+   </div>
+
+   <button type="button" class="sec-row" data-row="phone">
+    <span class="sec-ico" id="icoPhone"></span>
+    <span class="sec-body">
+     <div class="sec-title">رقم الهاتف</div>
+     <div class="sec-sub" id="subPhone"></div>
+    </span>
+    <span class="sec-chev" id="chevPhone"></span>
+   </button>
+
+   <button type="button" class="sec-row" data-row="pass">
+    <span class="sec-ico" id="icoPass"></span>
+    <span class="sec-body">
+     <div class="sec-title">تغيير كلمة المرور (كل 90 أيام (يوم))</div>
+     <div class="sec-sub" id="subPass"></div>
+    </span>
+    <span class="sec-chev" id="chevPass"></span>
+   </button>
+
+   <button type="button" class="sec-row" data-row="question">
+    <span class="sec-ico" id="icoQ"></span>
+    <span class="sec-body">
+     <div class="sec-title">سؤال الأمان</div>
+     <div class="sec-sub" id="subQ"></div>
+    </span>
+    <span class="sec-chev" id="chevQ"></span>
+   </button>
+
+   <button type="button" class="sec-row" data-row="2fa">
+    <span class="sec-ico" id="ico2fa"></span>
+    <span class="sec-body">
+     <div class="sec-title">المصادقة الثنائية</div>
+     <div class="sec-sub" id="sub2fa"></div>
+    </span>
+    <span class="sec-chev" id="chev2fa"></span>
+   </button>
+
+   <button type="button" class="sec-row" data-row="profile">
+    <span class="sec-ico" id="icoProfile"></span>
+    <span class="sec-body">
+     <div class="sec-title">الملف الشخصي</div>
+     <div class="sec-sub" id="subProfile"></div>
+    </span>
+    <span class="sec-chev" id="chevProfile"></span>
+   </button>
+
+   <div class="sec-row" style="cursor:default">
+    <span class="sec-ico" id="icoMail"></span>
+    <span class="sec-body">
+     <div class="sec-title">منع تسجيل الدخول عبر البريد الإلكتروني</div>
+     <div class="sec-sub" id="subMail"></div>
+    </span>
+    <button type="button" class="sec-toggle" id="mailToggle" aria-label="toggle"><i></i></button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="sec-overlay" id="attOverlay" hidden>
+ <div class="sec-pop">
+  <h4>انتباه</h4>
+  <p>لتعديل هذه المعلومات تحتاج إلى تنشيط رقم هاتفك</p>
+  <div class="row">
+   <button type="button" data-x="att-link">ربط</button>
+   <button type="button" data-x="att-cancel">إلغاء</button>
+  </div>
+ </div>
+</div>
+
+<script src="js/icons-ref.js?v=1"></script>
+<script src="js/security/01-icons-and-texts.js?v=66"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="js/security/02-state.js?v=1"></script>
+<script src="js/security/08-cloud.js?v=73"></script>
+<script src="js/security/03-security-page.js?v=73"></script>
+</body>
+</html>

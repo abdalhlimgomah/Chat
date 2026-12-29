@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>المصادقة الثنائية - Plane Game (Demo)</title>
+<link rel="stylesheet" href="css/game/01-fonts-and-base.css?v=40">
+<link rel="stylesheet" href="css/deposit/deposit.css?v=74">
+<link rel="stylesheet" href="css/security/security.css?v=75">
+</head>
+<body data-page="security-2fa">
+<div class="dp">
+ <div class="dp-wrap">
+  <div class="dp-top">
+   <button class="dp-hb dp-bk" data-x="back" aria-label="back"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13.5 5.5 20 12l-6.5 6.5"/></svg></button>
+   <h2>المصادقة الثنائية</h2>
+   <span class="dp-hb" style="visibility:hidden"></span>
+  </div>
+
+  <div class="sec-tfa-card">
+   <p class="sec-hint">احمِ حسابك. أدخل الكود من Google Authenticator أو امسح رمز الاستجابة السريعة</p>
+
+   <div class="sec-2fa-row" data-deco="1">
+    <span class="sec-2fa-ico" id="icoG"></span>
+    <span class="t">افتح Google Authenticator</span>
+   </div>
+   <div class="sec-2fa-row" data-deco="1">
+    <span class="sec-2fa-ico" id="icoQR"></span>
+    <span class="t">إظهار رمز الإستجابة السريعة</span>
+   </div>
+
+   <div class="sec-tfa-field">
+    <input type="text" id="tfaCode" placeholder="كود Google Authenticator" inputmode="numeric" autocomplete="off">
+    <span class="sec-2fa-done" id="tfaDone"></span>
+   </div>
+  </div>
+ </div>
+ <div class="sec-bottom-wrap"><button type="button" class="sec-bigbtn" id="tfaBtn">أكد</button></div>
+</div>
+
+<script src="js/icons-ref.js?v=1"></script>
+<script src="js/security/01-icons-and-texts.js?v=66"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="js/security/02-state.js?v=1"></script>
+<script src="js/security/08-cloud.js?v=73"></script>
+<script src="js/security/06-twofa-page.js?v=66"></script>
+</body>
+</html>
