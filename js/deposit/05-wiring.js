@@ -11,6 +11,7 @@ el.addEventListener('click',e=>{
   else if(x==='ac'){const bd=b.nextElementSibling;bd.hidden=!bd.hidden;b.parentElement.classList.toggle('open',!bd.hidden)}
   else if(x==='mail')openMail();
   else if(x==='wd')location.href='withdraw.html';
+  else if(x==='lock')openLock();
   else if(x==='types')$d('.dp-secs',el).scrollIntoView({behavior:'smooth'});
   else if(x==='reload'){b.classList.add('spin');Promise.all([loadAccounts(),loadMine(),loadUnread(el)]).finally(()=>setTimeout(()=>b.classList.remove('spin'),500))}
   else if(x==='msgx')$d('.dp-msg',el).hidden=true;
@@ -35,5 +36,5 @@ el.addEventListener('change',e=>{
   if(pdf){pv.hidden=true;pd.hidden=false}else{pv.src=URL.createObjectURL(f);pv.hidden=false;pd.hidden=true}
   $d('.dp-ph',el).hidden=true;$d('.dp-err',el).textContent='';
 });
-window.addEventListener('pageshow',()=>loadUnread(el));
+window.addEventListener('pageshow',()=>{loadUnread(el);paintLock()});
 window.__deposit={open:openDeposit};

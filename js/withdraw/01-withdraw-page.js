@@ -8,7 +8,7 @@ let wId='',wP='',wSending=false,WL=[];
 const wPending=()=>WL.find(r=>r.status==='pending')||null;
 function wbuild(id){
   wel.dir=LD()==='ar'?'rtl':'ltr';
-  wel.innerHTML=`<div class="dp-wrap"><div class="dp-top"><button class="dp-hb dp-bk" data-x="back" aria-label="back">${SV('arrow',34,2)}</button><h2>${tD('w_title')}</h2>${mailBtn()}</div>
+  wel.innerHTML=`<div class="dp-wrap"><div class="dp-top"><button class="dp-hb dp-bk" data-x="back" aria-label="back">${SV('arrow',34,2)}</button><h2>${tD('w_title')}</h2>${headBtns()}</div>
   <div class="dp-white">
    <div class="dp-topup"><span>${tD('w_acc')}</span><b>${id}</b><button class="dp-cp" data-x="copy" aria-label="copy">${SV('copy',30,1.8)}</button></div>
    <button class="dp-types" data-x="types">${tD('types')}</button>

@@ -3,11 +3,13 @@
    Only "Mobile wallet" (electronic transfer) is live: the player sees the number to transfer to, types the number he sent from,
    adds a photo of the receipt and sends a request. The admin approves it in the separate admin project (balance is added there). */
 'use strict';
+/* account is protected once any one security method was added */
+const secOK=()=>{let v={};try{v=JSON.parse(localStorage.getItem('pg_security_state'))||{}}catch(e){}return !!(v.phone||v.question||v.twofa||v.emailBlock)};
 const NETD=()=>window.PGNET&&window.PGNET.on&&window.PGNET.client||null;
 function build(id){
   el.dir=LD()==='ar'?'rtl':'ltr';
   const ac=(t,b)=>`<div class="dp-ac"><button class="dp-ach" data-x="ac"><em>${SV('chev',30,2.6)}</em><i class="ex">!</i><span>${t}</span></button><div class="dp-acb" hidden>${b}</div></div>`;
-  el.innerHTML=`<div class="dp-wrap"><div class="dp-top"><button class="dp-hb dp-bk" data-x="back" aria-label="back">${SV('arrow',34,2)}</button><h2>${tD('title')}</h2>${mailBtn()}</div>
+  el.innerHTML=`<div class="dp-wrap"><div class="dp-top"><button class="dp-hb dp-bk" data-x="back" aria-label="back">${SV('arrow',34,2)}</button><h2>${tD('title')}</h2>${headBtns()}</div>
   <div class="dp-white">
    <div class="dp-topup"><span>${tD('topup')}</span><b>${id}</b><button class="dp-cp" data-x="copy" aria-label="copy">${SV('copy',30,1.8)}</button></div>
    <button class="dp-types" data-x="types">${tD('types')}</button>
@@ -31,6 +33,10 @@ function build(id){
    <div class="dp-err"></div><button class="dp-ok" data-x="ok">${tD('ok')}</button></div></div></div>
   <div class="dp-msg" hidden></div>`;
 }
+/* header lock button (account security page) with a red ! while the account is not protected */
+const headBtns=()=>`<div class="dp-hbs">${mailBtn()}<button class="dp-hb dp-lk" data-x="lock" aria-label="security">${refIco('lock')}<b class="dp-lkb"${secOK()?' hidden':''}>!</b></button></div>`;
+function paintLock(){const ok=secOK();document.querySelectorAll('.dp-lkb').forEach(b=>b.hidden=ok)}
+function openLock(){try{sessionStorage.setItem('pg_sfrom',location.pathname.split('/').pop()||'deposit.html')}catch(_){}location.href='account-security.html'}
 /* header envelope button (opens the notifications page) + unread counter */
 const mailBtn=()=>`<button class="dp-hb dp-ml" data-x="mail" aria-label="mail">${SV('mail',34,1.8)}<b class="dp-badge" hidden>0</b></button>`;
 async function loadUnread(root){

@@ -1,0 +1,68 @@
+/* "أكمل الملف الشخصي" page (security-profile.html).
+   Group: Security pages (js/security/, css/security/). Reuses the .dp / .dp-top shell from css/deposit/deposit.css;
+   sizes use the same --u (= 1 screenshot pixel at 576 px width) so the page keeps the reference proportions on every phone. */
+.pf-page{background:#e9eef3;--u:calc(min(100vw,576px)/576)}
+.pf-page .dp-wrap{background:#e9eef3}
+.pf-page .dp-top{background:#f3f6f9;border-bottom:1px solid #e1e8ee;box-shadow:0 calc(2*var(--u)) 0 rgba(225,232,238,.6)}
+.pf-page .dp-top h2{color:#6b7884;font-weight:500;font-size:calc(21*var(--u))}
+.pf-back{color:#43576a}
+.pf-back svg{width:calc(30*var(--u));height:calc(30*var(--u))}
+
+/* ---------- sections ---------- */
+.pf-body{flex:1;padding:calc(2*var(--u)) 0 calc(22*var(--u))}
+.pf-label{margin:calc(16*var(--u)) calc(26*var(--u)) calc(9*var(--u));font-size:calc(15.5*var(--u));font-weight:500;color:#5e7993;line-height:1.3}
+.pf-card{background:#fff;margin:0 calc(13*var(--u));border-radius:calc(7*var(--u));padding:0 calc(18*var(--u));box-shadow:0 1px 2px rgba(25,45,65,.04)}
+
+/* one row = one field (input or select-like button) */
+.pf-row{position:relative;display:flex;align-items:center;width:100%;min-height:calc(59*var(--u));margin:0;padding:0;border:0;background:transparent;font-family:inherit;text-align:start;box-sizing:border-box}
+.pf-row+.pf-row::before{content:'';position:absolute;top:0;inset-inline:0;height:1px;background:#e6ebf0}
+label.pf-row{cursor:text}
+
+/* text inputs: the placeholder carries the field name, exactly like the reference */
+.pf-input{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;font-family:inherit;font-size:calc(18*var(--u));font-weight:500;color:#1c2c3b;padding:calc(18*var(--u)) 0;line-height:1.35;border-radius:0}
+.pf-input::placeholder{color:#697f93;font-weight:500;opacity:1}
+.pf-input:focus::placeholder{color:#a9b7c4}
+
+/* dropdown rows: text at the start (right in RTL), chevron at the end (left) */
+.pf-select{justify-content:space-between;gap:calc(10*var(--u));cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit}
+.pf-select .pf-val{flex:1;min-width:0;font-size:calc(18*var(--u));font-weight:500;color:#697f93;line-height:1.35;padding:calc(18*var(--u)) 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-select.has .pf-val{color:#1c2c3b}
+.pf-chev{flex:none;width:calc(20*var(--u));height:calc(20*var(--u));display:flex;align-items:center;justify-content:center;color:#4a5f73}
+.pf-chev svg{width:100%;height:100%}
+.pf-select:disabled{cursor:default}
+.pf-select:disabled .pf-val{color:#a8b6c3}
+.pf-select:disabled .pf-chev{color:#b3c0cb}
+.pf-select:active:not(:disabled){background:#f7fafc}
+
+/* ---------- sticky save button ---------- */
+.pf-bottom{position:sticky;bottom:0;z-index:3;background:#f3f6f9;border-top:1px solid #e1e8ee;padding:calc(10*var(--u)) calc(13*var(--u)) calc(12*var(--u));padding-bottom:calc(12*var(--u) + env(safe-area-inset-bottom,0px))}
+.pf-save{display:block;width:100%;height:calc(47*var(--u));border:0;border-radius:calc(5*var(--u));background:#d5e1ea;color:#8fa3b4;font-family:inherit;font-size:calc(18.5*var(--u));font-weight:500;cursor:default;transition:background .15s,color .15s}
+.pf-save.ready{background:#478dd2;color:#fff;cursor:pointer}
+.pf-save.ready:active{background:#3b7cbd}
+.pf-save:disabled{opacity:1}
+
+/* ---------- bottom sheet (dropdown options / date picker) ---------- */
+.pf-overlay{--u:calc(min(100vw,576px)/576);position:fixed;inset:0;z-index:20;background:rgba(14,24,34,.48);animation:pffade .18s ease-out}
+.pf-overlay[hidden]{display:none!important}
+@keyframes pffade{from{opacity:0}to{opacity:1}}
+.pf-sheet{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,576px);max-height:88vh;background:#fff;border-radius:calc(22*var(--u)) calc(22*var(--u)) 0 0;box-shadow:0 -10px 34px rgba(10,25,45,.2);display:flex;flex-direction:column;overflow:hidden;animation:pfup .22s ease-out}
+@keyframes pfup{from{transform:translate(-50%,40px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}
+.pf-handle{flex:none;width:calc(46*var(--u));height:calc(5*var(--u));border-radius:999px;background:#d7dde4;margin:calc(11*var(--u)) auto calc(12*var(--u))}
+.pf-sheet-title{flex:none;margin:0;padding:calc(2*var(--u)) calc(22*var(--u)) calc(14*var(--u));text-align:center;font-size:calc(21*var(--u));font-weight:700;color:#15375d;line-height:1.35}
+.pf-sheet-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+.pf-opt{display:block;width:100%;margin:0;border:0;background:transparent;text-align:start;font-family:inherit;font-size:calc(18.5*var(--u));font-weight:700;color:#18395e;line-height:1.4;padding:calc(17*var(--u)) calc(23*var(--u));cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-opt+.pf-opt{box-shadow:inset 0 1px 0 #edf1f5}
+.pf-opt:active{background:#f2f6fa}
+.pf-opt.sel{color:#478dd2}
+.pf-sheet-end{height:calc(10*var(--u))}
+
+/* date picker sheet */
+.pf-datepick{display:flex;gap:calc(9*var(--u));padding:calc(2*var(--u)) calc(22*var(--u)) calc(14*var(--u))}
+.pf-dcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(6*var(--u))}
+.pf-dcol span{font-size:calc(13*var(--u));color:#7b8ea1;font-weight:500;text-align:center}
+.pf-dcol select{width:100%;height:calc(48*var(--u));border:1px solid #dbe3ea;border-radius:calc(9*var(--u));background:#f6f9fb;color:#1c2c3b;font-family:inherit;font-size:calc(17*var(--u));font-weight:500;text-align:center;text-align-last:center;padding:0 calc(4*var(--u));outline:0;appearance:none;-webkit-appearance:none}
+.pf-dcol select:focus{border-color:#478dd2}
+.pf-date-actions{padding:calc(4*var(--u)) calc(22*var(--u)) calc(18*var(--u))}
+.pf-sheet-ok{display:block;width:100%;height:calc(47*var(--u));border:0;border-radius:calc(7*var(--u));background:#478dd2;color:#fff;font-family:inherit;font-size:calc(18*var(--u));font-weight:600;cursor:pointer}
+.pf-sheet-ok:active{background:#3b7cbd}
